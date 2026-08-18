@@ -50,7 +50,7 @@ DEEPSEEK_API_KEY=sk-… pnpm dsh --profile headless --patch examples/jimu/test.c
 The market (dshmarket) only accepts plugins from the curated [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) list:
 
 1. Push this package to your GitHub repository (keep the `dsh.bundle.patch` manifest in `package.json`);
-2. Open a PR against [awesome-dsh-plugin/awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) adding one entry (see README.zh.md for the JSON shape).
+2. Open a PR against [awesome-dsh-plugin/awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) adding one YAML entry under `data/plugins/` (`<owner>__<repo>.yml`, one file per plugin; see README.zh.md for the shape), then regenerate both READMEs with `npm ci && node scripts/generate-readme.mjs`.
 
 It is usually picked up within a day, then installable from Settings → Plugin Market.
 

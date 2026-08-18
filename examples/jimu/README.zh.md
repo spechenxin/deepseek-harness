@@ -62,24 +62,18 @@ DEEPSEEK_API_KEY=sk-… pnpm dsh --profile headless --patch examples/jimu/test.c
 市场（dshmarket）只收录精选列表 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 内的插件：
 
 1. 把本包推送到你的 GitHub 仓库（包内 `package.json` 保持 `dsh.bundle.patch` 声明）；
-2. 在 [awesome-dsh-plugin/awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 提 PR，在列表里加一条：
+2. 在 [awesome-dsh-plugin/awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 提 PR，在 `data/plugins/` 加一个 YAML 文件（一个插件一个文件，命名 `<owner>__<repo>.yml`）：
 
-```json
-{
-  "name": "jimu",
-  "owner": "<你的 GitHub 用户名>",
-  "url": "https://github.com/<你的 GitHub 用户名>/<仓库名>",
-  "category": "workflow",
-  "description": {
-    "en": "Domain-based task orchestration for DSH: domain_plan confirmation, per-domain sub-agents with hand-off, and LLM audit.",
-    "zh": "分域执行插件：domain_plan 分域确认 + 按域编排子代理（手递手）+ LLM 自动审计。"
-  },
-  "npm": null,
-  "added": "<YYYY-MM-DD>"
-}
+```yaml
+url: https://github.com/<你的 GitHub 用户名>/<仓库名>/tree/master/examples/jimu
+name: <你的 GitHub 用户名>/<仓库名>#jimu
+category: workflow
+description:
+  en: 'Jimu (积木): domain-based orchestration plugin for DeepSeek Harness — domain_plan confirmation, per-domain sub-agents with hand-off, and automatic LLM audit.'
+  zh: 积木：DSH 分域编排插件，domain_plan 分域确认 + 按域编排子代理（手递手）+ LLM 自动审计。
 ```
 
-通常一天内自动收录，之后即可在 **设置 → 插件市场** 一键安装。
+然后跑 `npm ci && node scripts/generate-readme.mjs` 重新生成两个 README，与 YAML 一起提交。通常一天内自动收录，之后即可在 **设置 → 插件市场** 一键安装。
 
 ## 许可
 
