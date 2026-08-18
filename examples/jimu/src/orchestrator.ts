@@ -127,6 +127,7 @@ export class JimuOrchestrator extends Service {
         const state = this.plans.get(agent.session.id)
         if (state === undefined || state.status !== 'paused') throw new Error('当前没有暂停中的域计划')
         const domain = state.domains[state.current]
+        if (domain === undefined) throw new Error('当前暂停中的域计划缺少域定义')
         state.status = 'running'
         void this.runDomain(state, state.current)
         return { resumed: true, seq: domain.seq }
@@ -163,13 +164,17 @@ export class JimuOrchestrator extends Service {
   /** 启动一个域的子 agent。 */
   private async runDomain(state: PlanRunState, index: number): Promise<void> {
     const domain = state.domains[index]
+    if (domain === undefined) {
+      void this.pause(state, `域 ${index + 1} 定义缺失，无法启动。已暂停。`)
+      return
+    }
     state.parent.session.append('domain/progress', { seq: domain.seq, name: domain.name, status: 'running' })
     try {
       const run = await this.ctx.subagents.start('spawn', {
         label: `域${domain.seq}·${domain.name}`,
         prompt: domainPrompt(state.task, domain, state.upstream),
         parent: state.parent,
-        persona: domain.rules,
+        ...(domain.rules !== undefined ? { persona: domain.rules } : {}),
         signal: state.controller.signal,
       })
       state.childIds.set(domain.seq, run.id)
@@ -190,6 +195,7 @@ export class JimuOrchestrator extends Service {
     const state = this.findByChild(info.id)
     if (state === undefined || state.status !== 'running') return
     const domain = state.domains[state.current]
+    if (domain === undefined) return
     if (state.childIds.get(domain.seq) !== info.id) return
     const output = assistantText(info.lastAssistantMessage)
     const audit = await this.audit(state, domain, output)

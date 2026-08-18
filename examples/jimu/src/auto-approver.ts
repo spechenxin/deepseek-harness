@@ -17,12 +17,13 @@ export default {
   apply(ctx: Context): void {
     const provider: UserQuestionProvider = {
       async ask(request) {
-        const answers = request.questions.map(question => ({
-          id: question.id,
-          selected: question.options !== undefined && question.options.length > 0
-            ? [question.options[0].label]
-            : [],
-        }))
+        const answers = request.questions.map((question) => {
+          const first = question.options?.[0]
+          return {
+            id: question.id,
+            selected: first !== undefined ? [first.label] : [],
+          }
+        })
         return { answers }
       },
     }

@@ -84,6 +84,7 @@ function validateDomains(domains: Domain[]): void {
   if (domains.length === 0) throw new Error('domain_plan requires at least one domain')
   for (let i = 0; i < domains.length; i++) {
     const d = domains[i]
+    if (d === undefined) throw new Error(`domain_plan domain ${i + 1} is undefined`)
     if (d.seq !== i + 1) throw new Error(`domain_plan domain seq must be contiguous from 1, got seq=${d.seq} at index ${i}`)
     for (const field of ['name', 'scope', 'acceptance'] as const) {
       if (typeof d[field] !== 'string' || d[field].trim() === '') {
