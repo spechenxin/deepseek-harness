@@ -1,0 +1,9 @@
+# 积木 v0.1 · 分域插件 overlay（挂载于 Web 组合之上）
+# 启动：pnpm dsh web --patch examples/jimu/cordis.yml
+
+- insert:
+    - id: jimu-domain
+      name: 'file:///E:/infinite/cherry-studio/deepseek-harness/examples/jimu/src/domain-plan.ts'
+
+    - id: jimu-orchestrator
+      name: 'file:///E:/infinite/cherry-studio/deepseek-harness/examples/jimu/src/orchestrator.ts'

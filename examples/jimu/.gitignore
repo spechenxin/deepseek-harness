@@ -1,0 +1,5 @@
+# Build output — rebuilt by `prepare` on install.
+lib/
+# Local tarball for profile installs.
+*.tgz
+node_modules/
