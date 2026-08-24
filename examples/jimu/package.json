@@ -1,10 +1,15 @@
 {
-  "name": "jimu",
+  "name": "@spechenxin/jimu",
   "version": "0.2.0",
-  "description": "积木 · DSH 分域执行插件：domain_plan 分域确认 + 按域编排子代理与自动审计。Jimu domain orchestrator for DeepSeek Harness.",
+  "description": "积木 · DSH 分域执行插件：domain_plan 分域确认 + 按域编排子代理与自动审计。Jimu (积木) domain orchestrator for DeepSeek Harness.",
   "type": "module",
   "main": "./lib/domain-plan.js",
   "types": "./lib/domain-plan.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/spechenxin/deepseek-harness.git",
+    "directory": "examples/jimu"
+  },
   "exports": {
     ".": {
       "types": "./lib/domain-plan.d.ts",
