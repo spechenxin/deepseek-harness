@@ -1,0 +1,13 @@
+# 积木端到端测试组合（headless profile overlay）
+# 用法：DEEPSEEK_API_KEY=sk-… npx pnpm dsh --profile headless --patch examples/jimu/test.cordis.yml "任务描述"
+# 含：分域插件 + 编排器 + 机器批准应答器（headless 无 UI，人裁决权在测试中由机器代答）
+
+- insert:
+    - id: jimu-domain
+      name: 'file:///E:/infinite/cherry-studio/deepseek-harness/examples/jimu/src/domain-plan.ts'
+
+    - id: jimu-orchestrator
+      name: 'file:///E:/infinite/cherry-studio/deepseek-harness/examples/jimu/src/orchestrator.ts'
+
+    - id: jimu-auto-approver
+      name: 'file:///E:/infinite/cherry-studio/deepseek-harness/examples/jimu/src/auto-approver.ts'

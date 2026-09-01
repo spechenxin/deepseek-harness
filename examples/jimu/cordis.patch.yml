@@ -1,0 +1,9 @@
+# dsh bundle patch: inserts 积木 (jimu) into a profile's layer stack.
+# Entries resolve as `@spechenxin/jimu/<module>` from the profile's node_modules
+# (package-relative, never machine-specific absolute paths).
+- insert:
+    - id: jimu-domain
+      name: '@spechenxin/jimu/domain-plan'
+
+    - id: jimu-orchestrator
+      name: '@spechenxin/jimu/orchestrator'
